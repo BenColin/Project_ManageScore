@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginWindow</class>
+ <widget class="QWidget" name="LoginWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>720</width><height>390</height></rect></property>
+  <property name="windowTitle"><string>北航学生成绩管理系统</string></property>
+  <layout class="QHBoxLayout" name="root" stretch="0,1">
+   <property name="spacing"><number>0</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <item>
+    <widget class="QFrame" name="brandPanel">
+     <property name="minimumSize"><size><width>270</width><height>0</height></size></property>
+     <property name="maximumSize"><size><width>270</width><height>16777215</height></size></property>
+     <layout class="QVBoxLayout" name="brandLayout">
+      <property name="leftMargin"><number>32</number></property>
+      <property name="topMargin"><number>36</number></property>
+      <property name="rightMargin"><number>24</number></property>
+      <property name="bottomMargin"><number>32</number></property>
+      <item>
+       <widget class="QLabel" name="brandTitle">
+        <property name="text"><string>北航学生成绩
+管理系统</string></property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="brandSpacer">
+        <property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Expanding</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="brandIcon"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="formLayout">
+     <property name="spacing"><number>12</number></property>
+     <property name="leftMargin"><number>56</number></property>
+     <property name="topMargin"><number>36</number></property>
+     <property name="rightMargin"><number>56</number></property>
+     <property name="bottomMargin"><number>28</number></property>
+     <item>
+      <widget class="QLabel" name="heading">
+       <property name="text"><string>登录</string></property>
+       <property name="kind" stdset="0"><string>heading</string></property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QFormLayout" name="fields">
+       <property name="horizontalSpacing"><number>16</number></property>
+       <property name="verticalSpacing"><number>12</number></property>
+       <item row="0" column="0">
+        <widget class="QLabel" name="roleLabel"><property name="text"><string>身份</string></property></widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QComboBox" name="role">
+         <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+         <item><property name="text"><string>学生</string></property></item>
+         <item><property name="text"><string>教师</string></property></item>
+         <item><property name="text"><string>管理员</string></property></item>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="accountLabel"><property name="text"><string>账号</string></property></widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="account">
+         <property name="placeholderText"><string>学号或教职工号</string></property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="passwordLabel"><property name="text"><string>密码</string></property></widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="password">
+         <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QLabel" name="error">
+       <property name="wordWrap"><bool>true</bool></property>
+       <property name="kind" stdset="0"><string>error</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="loginButton">
+       <property name="text"><string>登录</string></property>
+       <property name="kind" stdset="0"><string>primary</string></property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="links">
+       <item>
+        <widget class="QPushButton" name="registerButton">
+         <property name="text"><string>注册账号</string></property>
+         <property name="kind" stdset="0"><string>link</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="linkSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeType"><enum>QSizePolicy::Expanding</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="forgotButton">
+         <property name="text"><string>忘记密码</string></property>
+         <property name="kind" stdset="0"><string>link</string></property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="formSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Expanding</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

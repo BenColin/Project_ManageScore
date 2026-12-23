@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TeacherWindow</class>
+ <widget class="QWidget" name="TeacherWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>940</width><height>580</height></rect></property>
+  <property name="windowTitle"><string>教师端</string></property>
+  <layout class="QVBoxLayout" name="root" stretch="0,1">
+   <property name="spacing"><number>0</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <item><widget class="HeaderBar" name="header" native="true"/></item>
+   <item>
+    <layout class="QHBoxLayout" name="body" stretch="0,1">
+     <property name="spacing"><number>28</number></property>
+     <property name="leftMargin"><number>28</number></property>
+     <property name="topMargin"><number>24</number></property>
+     <property name="rightMargin"><number>28</number></property>
+     <property name="bottomMargin"><number>28</number></property>
+     <item>
+      <widget class="QWidget" name="controls" native="true">
+       <property name="minimumSize"><size><width>240</width><height>0</height></size></property>
+       <property name="maximumSize"><size><width>240</width><height>16777215</height></size></property>
+       <layout class="QVBoxLayout" name="controlLayout">
+        <property name="spacing"><number>10</number></property>
+        <property name="leftMargin"><number>0</number></property>
+        <property name="topMargin"><number>0</number></property>
+        <property name="rightMargin"><number>0</number></property>
+        <property name="bottomMargin"><number>0</number></property>
+        <item>
+         <widget class="QLabel" name="queryTitle">
+          <property name="text"><string>查询成绩</string></property>
+          <property name="kind" stdset="0"><string>section</string></property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QFormLayout" name="fields">
+          <property name="horizontalSpacing"><number>12</number></property>
+          <property name="verticalSpacing"><number>10</number></property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="examLabel"><property name="text"><string>考试</string></property></widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="exam">
+            <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="subjectLabel"><property name="text"><string>科目</string></property></widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="subject">
+            <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="searchLabel"><property name="text"><string>学生</string></property></widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="search">
+            <property name="placeholderText"><string>输入学号或姓名筛选</string></property>
+            <property name="clearButtonEnabled"><bool>true</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="gap">
+          <property name="orientation"><enum>Qt::Vertical</enum></property>
+          <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>0</width><height>14</height></size></property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="chartTitle">
+          <property name="text"><string>图表与导出</string></property>
+          <property name="kind" stdset="0"><string>section</string></property>
+         </widget>
+        </item>
+        <item><widget class="QPushButton" name="examChartButton"><property name="text"><string>本次考试各科平均分图</string></property></widget></item>
+        <item><widget class="QPushButton" name="trendChartButton"><property name="text"><string>本科目历次平均分图</string></property></widget></item>
+        <item><widget class="QPushButton" name="exportButton"><property name="text"><string>导出本次考试成绩表</string></property></widget></item>
+        <item>
+         <spacer name="spacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Expanding</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="editButton">
+          <property name="text"><string>录入成绩</string></property>
+          <property name="kind" stdset="0"><string>primary</string></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="resultLayout" stretch="0,0,1">
+       <property name="spacing"><number>6</number></property>
+       <item>
+        <widget class="QLabel" name="tableTitle">
+         <property name="kind" stdset="0"><string>section</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="summary">
+         <property name="kind" stdset="0"><string>muted</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="table">
+         <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+         <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+         <property name="showGrid"><bool>false</bool></property>
+         <attribute name="horizontalHeaderHighlightSections"><bool>false</bool></attribute>
+         <attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute>
+         <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+         <attribute name="verticalHeaderDefaultSectionSize"><number>40</number></attribute>
+         <column><property name="text"><string>排名</string></property></column>
+         <column><property name="text"><string>学号</string></property></column>
+         <column><property name="text"><string>姓名</string></property></column>
+         <column><property name="text"><string>班级</string></property></column>
+         <column><property name="text"><string>成绩</string></property></column>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget><class>HeaderBar</class><extends>QWidget</extends><header>managescore.ui.widgets</header></customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

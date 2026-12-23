@@ -1,0 +1,74 @@
+/* 颜色：航蓝 #0174ab（取自图标底色） 深蓝 #01567f 墨 #1c2b36 灰 #5b6e7b
+         线 #c3d1da 底 #eef3f6。红笔色 #c4302b 只用于分数。 */
+* {
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "SimHei";
+    font-size: 10pt;
+    color: #1c2b36;
+}
+QWidget#LoginWindow, QWidget#RegisterWindow, QDialog,
+QWidget#StudentWindow, QWidget#TeacherWindow, QWidget#AdminWindow { background: #eef3f6; }
+
+QLabel[kind="heading"] { font-size: 18pt; font-weight: bold; }
+QLabel[kind="section"] { font-size: 12pt; font-weight: bold; }
+QLabel[kind="muted"] { color: #5b6e7b; }
+QLabel[kind="error"] { color: #9a3b00; }
+QLabel[kind="notice"] {
+    background: #fff4d6; border-left: 4px solid #d99a00; padding: 9px 12px;
+}
+
+QFrame#brandPanel, HeaderBar { background: #0174ab; }
+QLabel#brandTitle { color: white; font-size: 18pt; font-weight: bold; }
+HeaderBar QLabel { color: white; }
+HeaderBar QLabel#headerTitle { font-size: 14pt; font-weight: bold; }
+
+QLineEdit, QComboBox {
+    background: white; border: 1px solid #a9bcc8; border-radius: 3px;
+    padding: 0 8px; min-height: 30px;
+    selection-background-color: #0174ab; selection-color: white;
+}
+QLineEdit:focus, QComboBox:focus { border: 2px solid #0174ab; padding: 0 7px; min-height: 28px; }
+QComboBox:disabled { background: #e3eaee; color: #5b6e7b; }
+QComboBox::drop-down { border: none; width: 28px; }
+QComboBox::down-arrow { image: url("@UI@/img/chevron.png"); width: 12px; height: 12px; }
+QComboBox QAbstractItemView {
+    background: white; border: 1px solid #a9bcc8; outline: none;
+    selection-background-color: #d5eaf4; selection-color: #1c2b36;
+}
+QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
+
+QPushButton {
+    background: white; color: #01567f; border: 1px solid #a9bcc8; border-radius: 3px;
+    padding: 0 16px; min-height: 32px;
+}
+QPushButton:hover { border-color: #0174ab; background: #f4fafd; }
+QPushButton:pressed { background: #d5eaf4; }
+QPushButton:focus { border: 2px solid #0174ab; padding: 0 15px; min-height: 30px; }
+QPushButton:disabled { color: #8194a0; background: #e3eaee; border-color: #c3d1da; }
+
+QPushButton[kind="primary"] { background: #0174ab; color: white; border-color: #0174ab; font-weight: bold; }
+QPushButton[kind="primary"]:hover { background: #01658f; }
+QPushButton[kind="primary"]:pressed { background: #01567f; }
+QPushButton[kind="primary"]:focus { border: 2px solid #1c2b36; }
+QPushButton[kind="primary"]:disabled { background: #a9bcc8; border-color: #a9bcc8; }
+
+QPushButton[kind="link"] { background: transparent; border: 1px solid transparent; padding: 0 4px; color: #01658f; }
+QPushButton[kind="link"]:hover { text-decoration: underline; }
+QPushButton[kind="link"]:focus { border: 1px solid #0174ab; min-height: 32px; }
+
+HeaderBar QPushButton { background: transparent; color: white; border: 1px solid #7fb9d5; padding: 0 14px; min-height: 28px; }
+HeaderBar QPushButton:hover { background: #01658f; }
+HeaderBar QPushButton:pressed { background: #01567f; }
+HeaderBar QPushButton:focus { border: 2px solid white; padding: 0 13px; min-height: 26px; }
+
+QTableWidget {
+    background: white; border: 1px solid #c3d1da; padding: 0 8px; gridline-color: #dfe7ec; outline: none;
+    selection-background-color: #d5eaf4; selection-color: #1c2b36;
+}
+
+QTableWidget QLineEdit { border: 2px solid #0174ab; border-radius: 0; padding: 0 1px; min-height: 0; }
+QHeaderView { background: white; }
+QHeaderView::section {
+    background: white; color: #5b6e7b; border: none; border-bottom: 1px solid #c3d1da;
+    padding: 8px 3px;
+}
+QTableCornerButton::section { background: white; border: none; border-bottom: 1px solid #c3d1da; }
