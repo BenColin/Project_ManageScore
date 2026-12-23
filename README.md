@@ -12,6 +12,22 @@
 
 所有用户都可以用当前密码修改自己的密码。导出文件为 Excel 格式，电脑上不需要安装 Excel。图表在窗口中显示，同时保存到 `datapicture` 文件夹，同名图片会被覆盖。
 
+## 界面
+
+截图中的姓名、账号和成绩都是样例数据。
+
+| 登录 | 学生端 |
+| --- | --- |
+| ![登录窗口，选择身份后输入账号和密码](docs/screenshots/login.png) | ![学生端，显示单科成绩和排名](docs/screenshots/student.png) |
+
+| 教师端 | 录入成绩 |
+| --- | --- |
+| ![教师端，显示一次考试的成绩排名](docs/screenshots/teacher.png) | ![录入成绩窗口，可编辑学号、班级和成绩](docs/screenshots/score-editor.png) |
+
+| 管理员端 | 各科平均分图 |
+| --- | --- |
+| ![管理员端，列出用户账号并可重置密码](docs/screenshots/admin.png) | ![第1次考试各科平均分柱状图](docs/screenshots/chart.png) |
+
 ## 下载运行
 
 在 [Releases](https://github.com/BenColin/Project_ManageScore/releases) 下载，仅支持 Windows。
@@ -107,6 +123,7 @@ managescore/
     forms/*.ui           窗口布局，可用 Qt Designer 编辑
     style.qss            颜色和控件样式
 tests/                   测试
+docs/screenshots/        README 中的截图
 managescore.spec         PyInstaller 打包配置
 ```
 
