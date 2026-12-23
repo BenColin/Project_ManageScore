@@ -1,0 +1,15 @@
+# conda env create -f environment.yml
+name: managescore
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  # 必须用 conda-forge 的 PyQt5（Qt 5.15.15）。PyPI 版捆绑的 Qt 5.15.2
+  # 在较新的 Windows 11 上会在创建 QApplication 时随机崩溃。
+  - pyqt=5.15
+  - pip
+  - pip:
+      - matplotlib>=3.8
+      - openpyxl>=3.1
+      - pytest>=8
+      - pyinstaller>=6.5

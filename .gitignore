@@ -172,7 +172,7 @@ datapicture/*.jpg
 *.exe
 release/
 ManageScore（exe打包）/
-!packaging/managescore.spec
+!managescore.spec
 
 # IDE files
 .idea/
