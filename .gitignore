@@ -168,9 +168,11 @@ data/*.sqlite
 datapicture/*.png
 datapicture/*.jpg
 
-# Executable files (exclude the packaged demo version)
-# *.exe
-# ManageScore（exe打包）/
+# Packaged apps: published as GitHub Releases, never committed
+*.exe
+release/
+ManageScore（exe打包）/
+!packaging/managescore.spec
 
 # IDE files
 .idea/
