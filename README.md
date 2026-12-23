@@ -1,139 +1,117 @@
 # 学生成绩管理系统
 
-北航本科21级大学计算机基础课程设计项目，一个基于PyQt5开发的学生成绩管理系统，支持学生和教师两种角色，提供成绩录入、查询、统计和可视化功能。
+北航本科 21 级大学计算机基础课程设计项目。桌面程序，用 PyQt5 编写，数据存在本地 SQLite 文件中。
 
-！！！本项目只应在安全的本地环境运行，不建议在其他未知环境运行，数据库文件无加密，安全措施几乎为零，可能会导致数据泄露。
+## 功能
 
-## 功能特性
+| 身份 | 可以做什么 |
+| --- | --- |
+| 学生 | 查询单科成绩和排名；查看一次考试的各科成绩图、一个科目的历次成绩图；导出全部成绩 |
+| 教师 | 查看一次考试的成绩排名，按学号或姓名筛选；查看各科平均分图、历次平均分图；导出成绩表；新建考试和科目，录入成绩 |
+| 管理员 | 查看全部学生和教师账号，重置他们的密码 |
 
-### 学生功能
-- 成绩查询：查询个人各科成绩及排名
-- 成绩统计：查看历次考试成绩趋势
-- 成绩可视化：生成个人各科成绩图表
+所有用户都可以用当前密码修改自己的密码。导出文件为 Excel 格式，电脑上不需要安装 Excel。图表在窗口中显示，同时保存到 `datapicture` 文件夹，同名图片会被覆盖。
 
-### 教师功能
-- 成绩录入：录入学生各科成绩
-- 成绩导出：导出班级成绩数据
-- 学生管理：查看和管理学生信息
-- 统计分析：查看班级成绩统计和可视化图表
-- 动态成绩录入系统
+## 下载运行
 
-### 系统特性
-- 基于SQLite数据库存储
-- 支持多次考试成绩管理
-- 自动生成成绩统计图表
-- 用户注册和登录验证
-- 许可证验证系统
+在 [Releases](https://github.com/BenColin/Project_ManageScore/releases) 下载，仅支持 Windows。
+
+| 版本 | 说明 |
+| --- | --- |
+| 0.1.0 | 重构版，单个 exe，双击运行 |
+| 0.0.2 | 重构前的原始版本，解压后运行 `mainloop.exe` |
+
+0.1.0 首次启动时会在 exe 旁边新建 `data` 文件夹，写入默认管理员和下面的样例数据。
+
+## 样例账号
+
+以下账号、密码和注册码都是公开的测试样例，可用于体验和安全测试时核对结果。
+
+| 身份 | 账号 | 密码 |
+| --- | --- | --- |
+| 管理员 | admin | admin123 |
+| 教师 | 21191000 | teacherA1 |
+| 教师 | 21192000 | teacherB1 |
+| 学生 | 21199178 | studentA1 |
+| 学生 | 21199179 | studentB1 |
+| 学生 | 21371001 | studentC1 |
+
+管理员账号从 0.1.0 开始提供，默认密码未修改时，管理员窗口会显示提醒。
+
+| 注册身份 | 注册码 | 班级 |
+| --- | --- | --- |
+| 学生 | stucode2022 | 211977 |
+| 教师 | tchcode2022 | 211977 |
+
+## 从旧版升级
+
+把 0.1.0 的 exe 放进旧版程序所在的文件夹（与 `data` 文件夹同级）再启动。程序会读取旧的账号、注册码和成绩，生成 `data/managescore.db`，旧文件不会被修改。旧密码可以继续使用。
+
+也可以手动迁移：
+
+```bash
+python -m managescore.migrate <旧 data 目录> <新数据库路径>
+```
+
+## 安全说明
+
+0.1.0 用 scrypt 哈希保存密码，数据库查询全部使用参数。注册不能覆盖已有账号。
+
+数据库文件没有加密，能读取 `data` 文件夹的人就能看到姓名和成绩。请只在可信的电脑上使用。保存真实数据前，先修改管理员密码，并重置样例账号的密码。
+
+0.0.2 保留了以下缺陷，可作为安全测试练习：
+
+- 密码明文保存在 `data/registry.sqlite`
+- 登录、注册和成绩查询直接拼接 SQL，在账号框注入可以绕过密码
+- 持有注册码的人可以通过重新注册覆盖同身份账号的密码
+
+## 从源码运行
+
+需要 conda。
+
+```bash
+git clone https://github.com/BenColin/Project_ManageScore.git
+cd Project_ManageScore
+conda env create -f environment.yml
+conda activate managescore
+python mainloop.py
+```
+
+PyQt5 请使用 `environment.yml` 指定的 conda-forge 版本。用 pip 安装的 PyQt5 在 Windows 上捆绑 Qt 5.15.2，在开发用的 Windows 11（内部版本 26300）上启动时会随机崩溃。
+
+数据库使用 Python 自带的 `sqlite3`，不需要另外安装。
+
+运行测试和打包：
+
+```bash
+python -m pytest
+python -m PyInstaller managescore.spec --distpath release
+```
 
 ## 项目结构
 
 ```
-Project_ManageScore/
-├── mainloop.py          # 主程序入口
-├── otherapp.py          # 成绩处理和图表生成模块
-├── otherlog.py          # 用户登录验证模块
-├── studio.py            # 动态成绩录入系统
-├── lib/
-│   └── shared_section.py # 全局变量和类定义
-├── uipackage/           # UI界面文件
-│   ├── lgGUI.ui         # 登录界面
-│   ├── rgGUI.ui         # 注册界面
-│   ├── stumain.ui       # 学生主界面
-│   └── tchmain.ui       # 教师主界面
-├── data/                # 数据库文件
-│   ├── registry.sqlite  # 用户注册信息
-│   ├── lcs.db          # 许可证数据库
-│   ├── text_name.db    # 文本名称数据库
-│   └── scoredb_time*.db # 各次考试成绩数据库
-├── datapicture/         # 生成的统计图表
-├── img/                 # 图标资源
-└── README.md
+mainloop.py              启动程序
+managescore/
+  app.py                 打开数据库，切换窗口
+  database.py            建表，写入样例数据
+  sample_data.py         样例账号、注册码和成绩
+  accounts.py            登录、注册、修改和重置密码
+  passwords.py           密码哈希
+  scores.py              成绩查询、统计和录入
+  charts.py              图表
+  exports.py             Excel 导出
+  migrate.py             旧版数据迁移
+  paths.py               数据和资源目录
+  ui/                    窗口代码
+    forms/*.ui           窗口布局，可用 Qt Designer 编辑
+    style.qss            颜色和控件样式
+tests/                   测试
+managescore.spec         PyInstaller 打包配置
 ```
 
-## 环境要求
+设置环境变量 `MANAGESCORE_HOME` 可以把 `data` 和 `datapicture` 放到其他位置。
 
-- Python 3.6+
-- PyQt5
-- SQLite3
-- matplotlib
-- numpy
+## 许可证
 
-## 安装说明
-
-1. 克隆项目到本地：
-```bash
-git clone <repository-url>
-cd Project_ManageScore
-```
-
-2. 安装依赖库：
-```bash
-pip install -r requirements.txt
-```
-
-## 运行说明
-
-### 方式一：直接运行（推荐用于体验）
-
-本项目提供了完全封装好的Windows可执行版本，位于 `ManageScore（exe打包）/` 目录中：
-
-1. 进入 `ManageScore（exe打包）/` 目录
-2. 双击运行 `mainloop.exe`
-3. 无需安装任何依赖，可直接体验完整功能
-
-### 方式二：源码运行（推荐用于开发）
-
-1. 确保所有依赖库已正确安装
-2. 运行主程序：
-```bash
-python mainloop.py
-```
-
-### 首次使用说明
-
-无论使用哪种方式，首次使用都需要注册账户：
-
-1. 注册账户：
-   - 选择身份（学生/教师）
-   - 输入学号/工号、班级、姓名和密码
-   - 输入有效的许可证码
-
-2. 登录系统：
-   - 选择身份类型
-   - 输入账号和密码
-   - 点击登录进入相应界面
-
-## 使用说明
-
-### 数据存储
-- 注册表（registry）和注册码（license）存储在 `data` 文件夹中
-- 程序生成的成绩统计图会即时弹出显示，同时保存在 `datapicture` 文件夹中
-
-### 主要模块
-- `mainloop.py`：程序主入口，包含登录、学生主界面、教师主界面等类
-- `otherlog.py` 和 `otherapp.py`：包含各个主要功能的子程序
-- `studio.py`：动态成绩录入系统的子程序
-- `lib/shared_section.py`：存储全局类和变量
-
-## 开发说明
-
-本项目采用前后端分离的设计模式：
-- UI界面使用Qt Designer设计，保存为.ui文件
-- 业务逻辑在Python代码中实现
-- 使用uic.loadUi()动态加载UI界面
-
-## 程序许可注册码
-
-本程序需要有效的许可注册码才能正常使用。许可注册码信息存储在 `data/lcs.db` 中，这是程序运行时的验证机制。
-
-## 开源许可证
-
-本项目采用 MIT License 开源许可证。详见 [LICENSE](LICENSE) 文件。
-
-## 贡献
-
-欢迎提交Issue和Pull Request来改进这个项目。
-
-## 联系方式
-
-如有问题或建议，请通过GitHub Issues联系。
+[MIT License](LICENSE)
